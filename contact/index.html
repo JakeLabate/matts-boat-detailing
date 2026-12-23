@@ -106,7 +106,9 @@
         "Marine polymer sealants",
         "Teak restoration",
         "Shrink wrapping",
-        "Boat winterization"
+        "Boat winterization",
+        "Marine upholstery",
+        "Boat seat reupholstery"
       ],
       "sameAs": [
         "https://www.facebook.com/mattsmobileboatdetailing",
@@ -629,6 +631,7 @@ footer.site a{color:var(--ink)}
             <option value="Monthly Wash Plan">Monthly Wash Plan</option>
             <option value="Teak Restoration">Teak Restoration</option>
             <option value="Shrink Wrapping & Winterizing">Shrink Wrapping & Winterizing</option>
+            <option value="Boat Upholstery">Boat Upholstery</option>
             <option value="Not sure yet, please advise">Not sure yet, please advise</option>
               </select>
               <span class="err" id="qf-service-err">Please pick a service, or choose the last option.</span>
@@ -750,6 +753,7 @@ footer.site a{color:var(--ink)}
         <div class="foot-links">
           <a href="../">Home</a>
           <a href="../services/">Services &amp; pricing</a>
+          <a href="../boat-upholstery/">Boat upholstery</a>
           <a href="../service-areas/">Service areas</a>
           <a href="../about/">About</a>
           <a href="../faqs/">FAQs</a>
@@ -796,6 +800,14 @@ footer.site a{color:var(--ink)}
     var L = parseInt(qs.get('len'), 10);
     var lenEl = document.getElementById('qf-length');
     if(lenEl && L >= 8 && L <= 200){ lenEl.value = L; }
+    // Upholstery pages link here with the service and town already chosen.
+    [['qf-service', qs.get('service')], ['qf-town', qs.get('town')]].forEach(function(p){
+      var el = document.getElementById(p[0]);
+      if(!el || !p[1]) return;
+      for(var i = 0; i < el.options.length; i++){
+        if(el.options[i].value === p[1]){ el.selectedIndex = i; break; }
+      }
+    });
   }catch(e){}
 
 

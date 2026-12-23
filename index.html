@@ -105,7 +105,9 @@
         "Marine polymer sealants",
         "Teak restoration",
         "Shrink wrapping",
-        "Boat winterization"
+        "Boat winterization",
+        "Marine upholstery",
+        "Boat seat reupholstery"
       ],
       "sameAs": [
         "https://www.facebook.com/mattsmobileboatdetailing",
@@ -476,6 +478,23 @@
               "priceCurrency": "USD",
               "valueAddedTaxIncluded": false,
               "description": "Priced by quote after assessment"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Boat Upholstery",
+            "description": "Boat seats, bench seating, and cushions recovered in new marine vinyl.",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Boat Upholstery",
+              "serviceType": "Boat upholstery"
+            },
+            "availability": "https://schema.org/InStock",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "priceCurrency": "USD",
+              "valueAddedTaxIncluded": false,
+              "description": "Priced by quote, by the job"
             }
           }
         ]
@@ -1388,6 +1407,16 @@ footer.site a{color:var(--ink)}
   .why-split{display:block}
   .why-split .why{grid-template-columns:repeat(2,1fr)}
 }
+
+/* upholstery-css:start */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem}
+@media(max-width:640px){.ba{grid-template-columns:1fr}}
+.ba figure{margin:0;position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--mist)}
+.ba img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
+.ba .tag{position:absolute;top:.7rem;left:.7rem;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  padding:.26rem .62rem;border-radius:999px;background:rgba(0,0,0,.66);color:var(--ink);border:1px solid var(--line)}
+.ba figcaption{font-size:.86rem;color:var(--muted);padding:.65rem .85rem;border-top:1px solid var(--line)}
+/* upholstery-css:end */
 </style>
 </head>
 <body>
@@ -1880,6 +1909,22 @@ footer.site a{color:var(--ink)}
     </div>
   </section>
 
+  <section class="bg-mist">
+    <div class="wrap">
+      <span class="eyebrow">New: boat upholstery</span>
+      <h2>Bring your interior back to life.</h2>
+      <p class="lead muted">Cracked, stained seats recovered in new marine vinyl. Seats, benches, cushions, and more.</p>
+      <div class="ba">
+        <figure><img src="img/upholstery/boat-bench-seat-before-upholstery.jpg" alt="Boat bench seat before reupholstery, with cracked vinyl, split seams, and rust staining" width="1200" height="960" loading="lazy" decoding="async"><span class="tag">Before</span><figcaption>Before: cracked vinyl, split seams, and rust staining.</figcaption></figure>
+        <figure><img src="img/upholstery/boat-bench-seat-after-upholstery.jpg" alt="The same boat bench seat recovered in new white marine vinyl with piped seams" width="1200" height="960" loading="lazy" decoding="async"><span class="tag">After</span><figcaption>After: the same seat recovered in new marine vinyl.</figcaption></figure>
+      </div>
+      <div class="chips" style="margin-top:1.6rem">
+        <a class="chip" href="boat-upholstery/">Boat upholstery</a>
+        <a class="chip" href="contact/?service=Boat%20Upholstery">Get a quote</a>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <span class="eyebrow">Shrink wrap gallery</span>
@@ -2007,6 +2052,7 @@ footer.site a{color:var(--ink)}
         <div class="foot-links">
           <a href="./">Home</a>
           <a href="services/">Services &amp; pricing</a>
+          <a href="boat-upholstery/">Boat upholstery</a>
           <a href="service-areas/">Service areas</a>
           <a href="about/">About</a>
           <a href="faqs/">FAQs</a>
