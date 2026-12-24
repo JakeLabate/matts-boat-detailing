@@ -10,7 +10,8 @@ Writes
     {town}-boat-upholstery/index.html          one per town (indexed)
     lp/boat-upholstery-{town}-ct/index.html    ad landing pages (noindex)
 and patches the services page, homepage, town pages, FAQs, contact form,
-footers, business schema and sitemap. Every patch looks for itself first, so
+business schema and sitemap. The footer is left alone on purpose: it lists
+site sections, not individual services. Every patch looks for itself first, so
 running this twice changes nothing the second time.
 
 Town facts (name, drive time, marinas, outline map, waters) are read from the
@@ -678,25 +679,6 @@ def landing_page(t):
 
 
 # ------------------------------------------------ patches to old pages ----
-def patch_footers():
-    n = 0
-    for dirpath, _, files in os.walk(ROOT):
-        rel_dir = os.path.relpath(dirpath, ROOT)
-        if rel_dir.startswith((".git", "lp", "tools")):
-            continue
-        for f in files:
-            if not f.endswith(".html"):
-                continue
-            rel = os.path.normpath(os.path.join(rel_dir, f))
-            s = read(rel)
-            if "boat-upholstery/\">Boat upholstery</a>" in s:
-                continue
-            new = re.sub(r'([ \t]*)<a href="((?:\.\./)*)services/">Services &amp; pricing</a>',
-                         lambda m: m.group(0) + f'\n{m.group(1)}<a href="{m.group(2)}{HUB}/">Boat upholstery</a>', s)
-            n += write(rel, new)
-    return n
-
-
 def patch_knows_about():
     n = 0
     for dirpath, _, files in os.walk(ROOT):
@@ -865,7 +847,6 @@ def main():
     towns = [town_data(slug) for slug in TOWNS]
     by_slug = {t["slug"]: t for t in towns}
     changed = {
-        "footers": patch_footers(),
         "business schema": patch_knows_about(),
         "services page": patch_services(),
         "homepage": patch_home(),
@@ -873,7 +854,7 @@ def main():
         "faqs": patch_faqs(),
         "contact form": patch_contact(),
     }
-    # Re-read the town pages so new pages inherit the patched footer and schema.
+    # Re-read the town pages so new pages inherit the patched schema.
     towns = [town_data(slug) for slug in TOWNS]
     by_slug = {t["slug"]: t for t in towns}
     changed["service page"] = write_page(f"{HUB}/index.html", hub_page(towns))
